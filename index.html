@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101010"><meta name="description" content="Reproductor de música gratuita">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css"><title>MUSIC PRO</title>
+</head><body>
+<div class="shell">
+<header><div class="brand"><div class="logo">♫</div><div><small>MÚSICA PARA DESCUBRIR</small><h1>MUSIC <span>PRO</span></h1></div></div><button id="install" class="install hidden">Instalar</button></header>
+<section class="hero"><p class="tag">TU MÚSICA, SIN SUSCRIPCIÓN</p><h2>Descubre música.<br><em>Escucha a tu manera.</em></h2><p class="sub">Busca grabaciones gratuitas disponibles en Internet Archive y reprodúcelas desde aquí.</p></section>
+<nav class="tabs"><button class="tab active" data-tab="search">Descubrir</button><button class="tab" data-tab="favorites">Favoritos <span id="favCount">0</span></button><button class="tab" data-tab="queue">Reproductor</button></nav>
+<section id="searchView" class="view">
+<form id="searchForm" class="search"><span>⌕</span><input id="query" placeholder="Busca artista, canción o género…" autocomplete="off"><button>Buscar</button></form>
+<div class="chips"><button data-q="jazz">Jazz</button><button data-q="classical">Clásica</button><button data-q="rock">Rock</button><button data-q="ambient">Ambient</button><button data-q="electronic">Electrónica</button></div>
+<div class="section-title"><h3 id="resultsTitle">Para descubrir</h3><small id="status">Música gratuita</small></div>
+<div id="results" class="tracks"><div class="empty">Busca un estilo o artista para encontrar grabaciones.</div></div>
+<p class="notice">Catálogo de Internet Archive: la disponibilidad, calidad y derechos de cada grabación dependen de su ficha. Comprueba las condiciones de uso antes de reutilizar música.</p>
+</section>
+<section id="favoritesView" class="view hidden"><div class="section-title"><h3>Tus favoritos</h3><small>Guardados en este dispositivo</small></div><div id="favorites" class="tracks"></div></section>
+<section id="queueView" class="view hidden"><div class="section-title"><h3>Sonando ahora</h3><small>Reproductor</small></div><div id="nowCard" class="now-empty">Elige una canción en Descubrir.</div><div class="queue-help">Consejo: añade MUSIC PRO a la pantalla de inicio desde Safari. iOS puede limitar la reproducción en segundo plano según la fuente y el estado del dispositivo.</div></section>
+<footer>Hecho para escuchar música gratuita · No afiliado a Spotify ni a Internet Archive.</footer>
+</div>
+<div class="player" id="player"><div class="playing-meta"><div class="cover-mini">♫</div><div class="playing-text"><b id="trackTitle">Nada reproduciéndose</b><small id="trackArtist">Elige una grabación</small></div></div><div class="controls"><button id="prev" aria-label="Anterior">|◀</button><button id="play" class="play" aria-label="Reproducir">▶</button><button id="next" aria-label="Siguiente">▶|</button></div><div class="progress"><span id="currentTime">0:00</span><input id="seek" type="range" min="0" max="100" value="0"><span id="duration">0:00</span></div></div>
+<audio id="audio" preload="none"></audio>
+<script src="app.js"></script></body></html>
